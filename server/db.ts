@@ -6,7 +6,7 @@ import { INITIAL_PRODUCTS } from './seed.ts';
 const DATA_DIR = resolve(process.cwd(), 'data');
 mkdirSync(DATA_DIR, { recursive: true });
 
-export const DB_PATH = resolve(DATA_DIR, 'coolmart.db');
+export const DB_PATH = resolve(DATA_DIR, 'kmarket.db');
 export const db = new Database(DB_PATH, { create: true });
 
 db.exec('PRAGMA journal_mode = WAL;');

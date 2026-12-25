@@ -44,4 +44,4 @@ bun run dev
 docker compose up -d --build
 ```
 
-默认构建子路径 `VITE_BASE=/kmarket/`，监听 `127.0.0.1:20500` -> 容器 `3710`，数据库持久化于 `./data/coolmart.db`。
+默认构建子路径 `VITE_BASE=/kmarket/`，监听 `127.0.0.1:20500` -> 容器 `3710`，数据库持久化于 `./data/kmarket.db`。

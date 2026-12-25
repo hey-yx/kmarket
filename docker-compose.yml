@@ -1,10 +1,10 @@
 services:
-  coolmart:
+  kmarket:
     build:
       context: .
       args:
         VITE_BASE: /kmarket/
-    container_name: coolmart
+    container_name: kmarket
     restart: unless-stopped
     ports:
       - "127.0.0.1:20500:3710"

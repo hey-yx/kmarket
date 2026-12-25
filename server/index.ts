@@ -20,7 +20,7 @@ initDatabase();
 const app = new Hono();
 app.use('/api/*', cors({ origin: (o) => o || '*', credentials: true }));
 
-const ADMIN_COOKIE = 'coolmart_admin_session';
+const ADMIN_COOKIE = 'kmarket_admin_session';
 
 function getAdminPasscode(): string {
   return (process.env.ADMIN_PASSCODE || '').trim();
@@ -28,7 +28,7 @@ function getAdminPasscode(): string {
 
 function makeSessionToken(passcode: string): string {
   const ts = String(Date.now());
-  const sig = createHmac('sha256', passcode).update(`coolmart-admin:${ts}`).digest('hex');
+  const sig = createHmac('sha256', passcode).update(`kmarket-admin:${ts}`).digest('hex');
   return `${ts}.${sig}`;
 }
 
@@ -41,7 +41,7 @@ function verifySessionToken(token: string | undefined, passcode: string): boolea
   if (!/^\d+$/.test(ts) || !sig) return false;
   // Session TTL: 7 days
   if (Date.now() - Number(ts) > 7 * 24 * 60 * 60 * 1000) return false;
-  const expected = createHmac('sha256', passcode).update(`coolmart-admin:${ts}`).digest('hex');
+  const expected = createHmac('sha256', passcode).update(`kmarket-admin:${ts}`).digest('hex');
   const a = Buffer.from(sig, 'utf8');
   const b = Buffer.from(expected, 'utf8');
   return a.length === b.length && timingSafeEqual(a, b);
@@ -142,7 +142,7 @@ function markOrderPaid(orderId: string): Record<string, unknown> | null {
 }
 
 app.get('/api/health', (c) => {
-  return c.json({ ok: true, service: 'coolmart-api', zhifuConfigured: isZhifuConfigured(), time: nowStamp() });
+  return c.json({ ok: true, service: 'kmarket-api', zhifuConfigured: isZhifuConfigured(), time: nowStamp() });
 });
 
 app.get('/api/config', (c) => {
@@ -691,7 +691,7 @@ app.get('*', async (c) => {
 });
 
 const PORT = Number(process.env.PORT || 3710);
-console.log(`[coolmart] API listening on http://127.0.0.1:${PORT} (zhifufm: ${isZhifuConfigured() ? 'enabled' : 'local_demo'})`);
+console.log(`[kmarket] API listening on http://127.0.0.1:${PORT} (zhifufm: ${isZhifuConfigured() ? 'enabled' : 'local_demo'})`);
 
 export default {
   port: PORT,
